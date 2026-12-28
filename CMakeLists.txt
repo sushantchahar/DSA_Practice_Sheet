@@ -1,6 +1,19 @@
-cmake_minimum_required(VERSION 3.15)
-project(DSA_Practice_Sheet LANGUAGES CXX)
+cmake_minimum_required(VERSION 3.20)
+project(DSA)
 
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(DSA_Practice_Sheet_App main.cpp)
+include_directories("${PROJECT_SOURCE_DIR}/include")
+
+file(GLOB_RECURSE SOURCES CONFIGURE_DEPENDS
+        "${PROJECT_SOURCE_DIR}/*.cpp"
+)
+
+foreach(source ${SOURCES})
+
+    get_filename_component(target_name "${source}" NAME_WE)
+
+    add_executable("${target_name}" "${source}"
+            Basic_Maths/Reverse_Number.cpp)
+
+endforeach()

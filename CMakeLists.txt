@@ -13,7 +13,6 @@ foreach(source ${SOURCES})
 
     get_filename_component(target_name "${source}" NAME_WE)
 
-    add_executable("${target_name}" "${source}"
-            Basic_Maths/Reverse_Number.cpp)
+    add_executable("${target_name}" "${source}")
 
 endforeach()
